@@ -1,4 +1,4 @@
-# Lakeview Store: conversational chatbot proof of concept
+hi# Lakeview Store: conversational chatbot proof of concept
 
 A sample retail website with a chatbot that answers from two sources and picks the right one automatically:
 
@@ -82,9 +82,4 @@ Each turn writes a JSON line to `logs/chatbot.log` and a row to `chat_log` (ques
 
 `cd backend && pip install pytest && pytest` covers the SQL validator (safe and malicious queries), retrieval quality, the rule templates, follow-up resolution and write-intent detection.
 
-## PoC limits
 
-- Order lookup is by order number only (no login), which is fine for sample data but needs authentication in production.
-- Sessions are held in memory, so they reset on restart and do not scale across workers. Use Redis or a table in production.
-- `/api/logs` should sit behind real authentication.
-- Retrieval is BM25 over headings. For a larger document set, add embeddings (for example pgvector).
